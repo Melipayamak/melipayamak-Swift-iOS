@@ -1,6 +1,11 @@
 # melipayamak Swift iOS
 
-<div dir='rtl'>
+![Swift](https://img.shields.io/badge/Swift-5.5%2B-FA7343?logo=swift&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-Desktop-000000?logo=apple&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![SwiftUI](https://img.shields.io/badge/SwiftUI-supported-007AFF?logo=swift&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Stable-brightgreen)
+
 
 ### معرفی وب سرویس ملی پیامک
 ملی پیامک یک وب سرویس کامل برای ارسال و دریافت پیامک و پیامک صوتی و مدیریت کامل خدمات دیگر است که براحتی میتوانید از آن استفاده کنید.
@@ -9,19 +14,17 @@
 
 ### نصب
 
-<p>قبل از نصب نیاز به ثبت نام در سایت ملی پیامک دارید.</p>
+قبل از نصب نیاز به ثبت نام در سایت ملی پیامک دارید.
 
 [**ثبت نام به همراه دریافت 200 پیامک هدیه جهت تست وبسرویس**](http://www.melipayamak.com/)
 
-</div>
-
-<div dir='rtl'>
+### پیش نمایش
+[app-demo](assets/app-demo.png)
   
 #### نحوه استفاده
 
 نمونه کد برای ارسال پیامک
 
-</div>
 
 
 ```js
@@ -37,18 +40,14 @@ soapClient.SendSimpleSMS2(to: to, from: from, msg: text, isFlash: isFlash)
 soapClient.SendSimpleSMS(array: [to1, to2], from: from, msg: text, isFlash: isFlash)
 ```
 
-<div dir='rtl'>
 
 از آنجا که وب سرویس ملی پیامک تنها محدود به ارسال پیامک نیست شما از طریق زیر میتوانید به وب سرویس ها دسترسی کامل داشته باشید:
-</div>
+
 
 ```js
-// وب سرویس پیامک
 let restClient = RestClient(user: username, pass: password)
 let soapClient = SoapClient(user: username, pass: password)
 ```
-
-<div dir='rtl'>
   
 #### تفاوت های وب سرویس پیامک rest و soap
 
@@ -66,16 +65,11 @@ let soapClient = SoapClient(user: username, pass: password)
 
 <hr/>
 
-</div>
-
-
-<div dir='rtl'>
 
 ### وب سرویس پیامک
 
 متدهای وب سرویس:
 
-</div>
 
 #### ارسال
 
@@ -83,9 +77,8 @@ let soapClient = SoapClient(user: username, pass: password)
 restClient.Send(to: to, from: from, msg: text, isFlash: isFlash)
 soapClient.SendSimpleSMS(array: [to1, to2], from: from, msg: text, isFlash: isFlash)
 ```
-<div dir='rtl'>
-  در آرگومان سوم روش soap میتوانید از هر تعداد مخاطب به عنوان آرایه استفاده کنید
-</div>
+
+در آرگومان سوم روش soap میتوانید از هر تعداد مخاطب به عنوان آرایه استفاده کنید
 
 #### ارسال از خط خدماتی اشتراکی
 
@@ -178,11 +171,9 @@ soapClient.GetScheduleStatus(id: schId)
 soapClient.RemoveSchedule(id: schId)
 ```
 
-<div dir='rtl'>
   
 ### وب سرویس پیامک صوتی  
 
-</div>
 
 #### تماس انبوه زماندار
 ```js
@@ -213,11 +204,8 @@ soapClient.SendSMSWithSpeechTextBySchduleDate(body: smsBody, spch: speechBody, f
 ```js
 soapClient.GetSendSMSWithSpeechTextStatus(id: recId)
 ```
-<div dir='rtl'>
   
 ### وب سرویس ارسال انبوه/منطقه ای
-
-</div>
 
 #### دریافت شناسه شاخه های بانک شماره
 ```js
@@ -287,11 +275,8 @@ soapClient.SendMultipleSMS(array: [to1, to2], from: from, arrayOfMsg: [msg1, msg
 ```js
 soapClient.UpdateBulkDelivery(id: bulkId)
 ```
-<div dir='rtl'>
   
 ### وب سرویس تیکت
-
-</div>
 
 #### ثبت تیکت جدید
 ```js
@@ -324,11 +309,9 @@ soapClient.GetSentTicketsCount(type: ticketType)
 ```js
 soapClient.ResponseTicket(id: ticketId, type: type, content: content, alert: alertWithSms)
 ```
-<div dir='rtl'>
   
 ### وب سرویس دفترچه تلفن
 
-</div>
 
 #### اضافه کردن گروه جدید
 ```js
@@ -368,11 +351,8 @@ soapClient.RemoveContact(number: mobilenumber)
 soapClient.GetContactEvents(id: contactId)
 ```
 
-<div dir='rtl'>
-
 ### وب سرویس کاربران
 
-</div>
 
 #### ثبت فیش واریزی
 ```js
