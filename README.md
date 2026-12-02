@@ -19,7 +19,7 @@
 [**ثبت نام به همراه دریافت 200 پیامک هدیه جهت تست وبسرویس**](http://www.melipayamak.com/)
 
 ### پیش نمایش
-[app-demo](assets/app-demo.png)
+![app-demo](assets/app-demo.png)
   
 #### نحوه استفاده
 
