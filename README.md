@@ -27,7 +27,7 @@
 
 
 
-```js
+```swift
 let username: String = "username"
 let password: String = "password"
 let from: String = "5000..."
@@ -44,7 +44,7 @@ soapClient.SendSimpleSMS(array: [to1, to2], from: from, msg: text, isFlash: isFl
 از آنجا که وب سرویس ملی پیامک تنها محدود به ارسال پیامک نیست شما از طریق زیر میتوانید به وب سرویس ها دسترسی کامل داشته باشید:
 
 
-```js
+```swift
 let restClient = RestClient(user: username, pass: password)
 let soapClient = SoapClient(user: username, pass: password)
 ```
@@ -73,7 +73,7 @@ let soapClient = SoapClient(user: username, pass: password)
 
 #### ارسال
 
-```js
+```swift
 restClient.Send(to: to, from: from, msg: text, isFlash: isFlash)
 soapClient.SendSimpleSMS(array: [to1, to2], from: from, msg: text, isFlash: isFlash)
 ```
@@ -82,13 +82,13 @@ soapClient.SendSimpleSMS(array: [to1, to2], from: from, msg: text, isFlash: isFl
 
 #### ارسال از خط خدماتی اشتراکی
 
-```js
+```swift
 restClient.SendByBaseNumber(text: text, to: to, bodyId: bodyId)
 soapClient.SendByBaseNumber2(text: text, to: to, bodyId: bodyId)
 ```
 
 #### دریافت وضعیت ارسال
-```js
+```swift
 restClient.GetDelivery(id: recId)
 soapClient.GetDelivery(id: recId)
 soapClient.GetDeliveries(array: [id1, id2])
@@ -96,7 +96,7 @@ soapClient.GetDeliveries(array: [id1, id2])
 
 #### لیست پیامک ها
 
-```js
+```swift
 restClient.GetMessages(loc: location, indx: index, cnt: count, from: from)
 soapClient.getMessages(loc: location, from: from, indx: index, cnt: count)
 // جهت دریافت به صورت رشته ای
@@ -107,67 +107,67 @@ soapClient.GetUsersMessagesByDate(loc: location, from: from, indx: index, cnt: c
 ```
 
 #### موجودی
-```js
+```swift
 restClient.GetCredit()
 soapClient.GetCredit()
 ```
 
 #### تعرفه پایه / دریافت قیمت قبل از ارسال
-```js
+```swift
 restClient.GetBasePrice()
 soapClient.GetSmsPrice(irancellCnt: irancellCount, mtnCnt: mtnCount, from: from, msg: text)
 ```
 #### لیست شماره اختصاصی
-```js
+```swift
 soapClient.GetUserNumbers()
 ```
 
 #### بررسی تعداد پیامک های دریافتی
-```js
+```swift
 soapClient.GetInboxCount(isRead: isRead)
 //پیش فرض خوانده نشده 
 ```
 
 #### ارسال پیامک پیشرفته
-```js
+```swift
 soapClient.SendSms(arrayOfTo: [to1, to2], from: from, msg: text, isFlash: isflash, uhd: udh, arrayOfRecId: [id1, id2], arrayOfStatus: [st1, st2])
 ```
 
 #### مشاهده مشخصات پیام
-```js
+```swift
 soapClient.GetMessagesReceptions(msgId: msgId, fromRows: fromRows)
 ```
 
 
 #### حذف پیام دریافتی
-```js
+```swift
 soapClient.RemoveMessages2(loc: location, msgIds: msgIds)
 ```
 
 
 #### ارسال زماندار
-```js
+```swift
 soapClient.AddSchedule(to: to, from: from, msg: text, isFlash: isflash, sdt: scheduleDateTime, prd: period)
 ```
 
 #### ارسال زماندار متناظر
-```js
+```swift
 soapClient.AddMultipleSchedule(array: [to1, to2], from: from, arrayOfMsg: [msg1, msg2], isFlash: isflash, arrayOfSt: [sche1, sche2], prd: period)
 ```
 
 
 #### ارسال سررسید
-```js
+```swift
 soapClient.AddUsance(to :to, from: from, msg: text, isFlash: isflash, ss: scheduleStartDateTime, rpt: repeat, se: scheduleEndDateTime)
 ```
 
 #### مشاهده وضعیت ارسال زماندار
-```js
+```swift
 soapClient.GetScheduleStatus(id: schId)
 ```
 
 #### حذف پیامک زماندار
-```js
+```swift
 soapClient.RemoveSchedule(id: schId)
 ```
 
@@ -176,137 +176,137 @@ soapClient.RemoveSchedule(id: schId)
 
 
 #### تماس انبوه زماندار
-```js
+```swift
 soapClient.SendBulkSpeechText(title: title, body: bd, receivers: recs, DateToSend: dt, repeatCount: count)
 ```
 
 #### تماس انبوه زماندار با انتخاب فایل
-```js
+```swift
 soapClient.SendBulkVoiceSMS(title: title, voiceFileId: id, receivers: recs, DateToSend: dt, repeatCount: count)
 ```
 
 #### آپلود فایل صوتی
-```js
+```swift
 soapClient.UploadVoiceFile(title: title, base64StringFile: file)
 ```
 
 ####  ارسال پیامک همراه با تماس صوتی
-```js
+```swift
 soapClient.SendSMSWithSpeechText(body: smsBody, spch: speechBody, from: from, to: to)
 ```
 
 ####  ارسال پیامک همراه با تماس صوتی به صورت زمانبندی
-```js
+```swift
 soapClient.SendSMSWithSpeechTextBySchduleDate(body: smsBody, spch: speechBody, from: from, to: to, sche: scheduleDate)
 ```
 
 ####  دریافت وضعیت پیامک همراه با تماس صوتی 
-```js
+```swift
 soapClient.GetSendSMSWithSpeechTextStatus(id: recId)
 ```
   
 ### وب سرویس ارسال انبوه/منطقه ای
 
 #### دریافت شناسه شاخه های بانک شماره
-```js
+```swift
 soapClient.GetBranchs(owner: owner)
 ```
 
 
 #### اضافه کردن یک بانک شماره جدید
-```js
+```swift
 soapClient.AddBranch(name: branchName, owner: owner)
 ```
 
 #### اضافه کردن شماره به بانک
-```js
+```swift
 soapClient.AddNumber(id: branchId, array: [num1, num2])
 ```
 
 #### حذف یک بانک
-```js
+```swift
 soapClient.RemoveBranch(id: branchId)
 ```
 
 #### ارسال انبوه از طریق بانک
-```js
+```swift
 soapClient.AddBulk(from: from, branch: branch, bulkType: bulkType, title: title, msg: message, rangeF: rangeFrom, rangeT: rangeTo, date: DateToSend, reqCnt: requestCount, rowFrom: rowFrom)
 ```
 
 #### تعداد شماره های موجود
-```js
+```swift
 soapClient.GetBulkCount(branch: branch, rangeF: rangeFrom, rangeT: rangeTo)
 ```
 
 #### گزارش گیری از ارسال انبوه
-```js
+```swift
 soapClient.GetBulkReceptions(id: bulkId, fromRows: fromRows)
 ```
 
 
 #### تعیین وضعیت ارسال 
-```js
+```swift
 soapClient.GetBulkStatus(id: bulkId, sent: sent, failed: failed, status: status)
 ```
 
 #### تعداد ارسال های امروز
-```js
+```swift
 soapClient.GetTodaySent()
 ```
 
 #### تعداد ارسال های کل
 
-```js
+```swift
 soapClient.GetTotalSent()
 ```
 
 #### حذف ارسال منطقه ای
-```js
+```swift
 soapClient.RemoveBulk(id: bulkId)
 ```
 
 #### ارسال متناظر
-```js
+```swift
 soapClient.SendMultipleSMS(array: [to1, to2], from: from, arrayOfMsg: [msg1, msg2], isFlash: isflash, uhd: udh, arrayOfRecIds: [id1, id2], status: status)
 ```
 
 #### نمایش دهنده وضعیت گزارش گیری
 
-```js
+```swift
 soapClient.UpdateBulkDelivery(id: bulkId)
 ```
   
 ### وب سرویس تیکت
 
 #### ثبت تیکت جدید
-```js
+```swift
 soapClient.AddTicket(title: title, content: content, alert: aletWithSms)
 ```
 
 #### جستجو و دریافت تیکت ها
 
-```js
+```swift
 soapClient.GetReceivedTickets(owner: ticketOwner, type: ticketType, keyword: keyword)
 ```
 
 #### دریافت تعداد تیکت های کاربران
-```js
+```swift
 soapClient.GetReceivedTicketsCount(type: ticketType)
 ```
 
 #### دریافت تیکت های ارسال شده
-```js
+```swift
 soapClient.GetSentTickets(owner: ticketOwner, type: ticketType, keyword: keyword)
 ```
 
 #### دریافت تعداد تیکت های ارسال شده
-```js
+```swift
 soapClient.GetSentTicketsCount(type: ticketType)
 ```
 
 
 #### پاسخگویی به تیکت
-```js
+```swift
 soapClient.ResponseTicket(id: ticketId, type: type, content: content, alert: alertWithSms)
 ```
   
@@ -314,40 +314,40 @@ soapClient.ResponseTicket(id: ticketId, type: type, content: content, alert: ale
 
 
 #### اضافه کردن گروه جدید
-```js
+```swift
 soapClient.AddGroup(name: groupName, desc: Descriptions, show: showToChilds)
 ```
 
 #### اضافه کردن کاربر جدید
-```js
+```swift
 soapClient.AddContact(options)
 
 ```
 
 #### بررسی موجود بودن شماره در دفترچه تلفن
-```js
+```swift
 soapClient.CheckMobileExistInContact(number: mobileNumber)
 ```
 
 #### دریافت اطلاعات دفترچه تلفن
-```js
+```swift
 soapClient.GetContacts(id: groupId, keyword: keyword, cnt: count)
 ```
 #### دریافت گروه ها
-```js
+```swift
 soapClient.GetGroups()
 ```
 #### ویرایش مخاطب
-```js
+```swift
 soapClient.ChangeContact(options)
 ```
 
 #### حذف مخاطب
-```js
+```swift
 soapClient.RemoveContact(number: mobilenumber)
 ```
 #### دریافت اطلاعات مناسبت های فرد
-```js
+```swift
 soapClient.GetContactEvents(id: contactId)
 ```
 
@@ -355,93 +355,93 @@ soapClient.GetContactEvents(id: contactId)
 
 
 #### ثبت فیش واریزی
-```js
+```swift
 soapClient.AddPayment(options)
 ```
 
 #### اضافه کردن کاربر جدید در سامانه
-```js
+```swift
 soapClient.AddUser(options)
 
 ```
 
 #### اضافه کردن کاربر جدید در سامانه(کامل)
-```js
+```swift
 soapClient.AddUserComplete(options)
 ```
 
 #### اضافه کردن کاربر جدید در سامانه(WithLocation)
-```js
+```swift
 soapClient.AddUserWithLocation(options)
 ```
 #### بدست آوردن ID کاربر
-```js
+```swift
 soapClient.AuthenticateUser()
 ```
 #### تغییر اعتبار
-```js
+```swift
 soapClient.ChangeUserCredit(amount: amount, desc: description, user: targetUsername, gTax: GetTax)
 ```
 
 #### فراموشی رمز عبور
-```js
+```swift
 soapClient.ForgotPassword(number: mobileNumber, email: emailAddress, user: targetUsername)
 ```
 #### دریافت تعرفه پایه کاربر
-```js
+```swift
 soapClient.GetUserBasePrice(user: targetUsername)
 ```
 
 #### دریافت اعتبار کاربر
-```js
+```swift
 soapClient.GetUserCredit(user: targetUsername)
 ```
 
 #### دریافت مشخصات کاربر
-```js
+```swift
 soapClient.GetUserDetails(user: targetUsername)
 ```
 
 #### دریافت شماره های کاربر
-```js
+```swift
 soapClient.GetUserNumbers()
 ```
 
 #### دریافت تراکنش های کاربر
-```js
+```swift
 soapClient.GetUserTransactions(user: targetUsername, creditType: creditType, dateF: dateFrom, dateT: dateTo, keyword: keyword)
 ```
 
 #### دریافت اطلاعات  کاربران
-```js
+```swift
 soapClient.GetUsers()
 ```
 
 
 #### دریافت اطلاعات  فیلترینگ
-```js
+```swift
 soapClient.HasFilter(txt: text)
 ```
 
 
 ####  حذف کاربر
-```js
+```swift
 soapClient.RemoveUser(user: targetUsername)
 ```
 
 
 #### مشاهده استان ها
-```js
+```swift
 soapClient.GetProvinces()
 ```
 
 #### مشاهده کد شهرستان 
-```js
+```swift
 soapClient.GetCities(id: provinceId)
 ```
 
 
 #### مشاهده تاریخ انقضای کاربر 
-```js
+```swift
 soapClient.GetExpireDate()
 ```
